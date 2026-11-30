@@ -1,0 +1,23 @@
+<h1>Заметки</h1>
+
+@if (isLoading) {
+  <p>Загрузка...</p>
+}
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+@if (!isLoading) {
+  @for (note of notes; track note.id) {
+    <div class="card">
+      <h3 style="margin: 0 0 6px">{{ note.title }}</h3>
+      <p style="margin: 0 0 10px">{{ note.text }}</p>
+      <button (click)="remove(note.id)">Удалить</button>
+    </div>
+  } @empty {
+    @if (!errorMessage) {
+      <p>Заметок нет</p>
+    }
+  }
+}

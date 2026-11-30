@@ -1,0 +1,9 @@
+<nav>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Главная</a>
+  <a routerLink="/notes" routerLinkActive="active">Заметки</a>
+  <a routerLink="/create" routerLinkActive="active">Создать</a>
+  <a routerLink="/todos" routerLinkActive="active">Задачи ⭐</a>
+</nav>
+<main>
+  <router-outlet></router-outlet>
+</main>

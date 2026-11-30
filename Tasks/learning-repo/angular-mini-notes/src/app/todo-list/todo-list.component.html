@@ -1,0 +1,23 @@
+<h1>Задачи</h1>
+
+<app-favorites-counter />
+
+<div class="add">
+  <input #newTodo placeholder="Новая задача" (keyup.enter)="add(newTodo.value); newTodo.value = ''">
+  <button (click)="add(newTodo.value); newTodo.value = ''">Добавить</button>
+</div>
+
+@for (todo of todos; track todo.id) {
+  <div class="card row">
+    <button
+      class="star"
+      [class.filled]="favorites.isFavorite(todo.id)"
+      (click)="favorites.toggle(todo.id)"
+      [attr.aria-label]="favorites.isFavorite(todo.id) ? 'Убрать из избранного' : 'В избранное'"
+    >⭐</button>
+    <span class="title">{{ todo.title }}</span>
+    <button (click)="remove(todo.id)">Удалить</button>
+  </div>
+} @empty {
+  <p>Задач нет</p>
+}

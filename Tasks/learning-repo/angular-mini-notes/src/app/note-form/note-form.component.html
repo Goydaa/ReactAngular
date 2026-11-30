@@ -1,0 +1,38 @@
+<h1>Создать заметку</h1>
+
+<form [formGroup]="noteForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="title">Заголовок</label>
+    <input id="title" formControlName="title" [class.invalid]="title?.invalid && title?.touched">
+    @if (title?.invalid && title?.touched) {
+      @if (title?.errors?.['required']) {
+        <small class="error">Введите заголовок</small>
+      }
+      @if (title?.errors?.['minlength']) {
+        <small class="error">Минимум 3 символа</small>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="text">Текст</label>
+    <textarea id="text" rows="4" formControlName="text" [class.invalid]="text?.invalid && text?.touched"></textarea>
+    @if (text?.invalid && text?.touched) {
+      @if (text?.errors?.['required']) {
+        <small class="error">Введите текст</small>
+      }
+      @if (text?.errors?.['minlength']) {
+        <small class="error">Минимум 5 символов</small>
+      }
+    }
+  </div>
+
+  <button type="submit" [disabled]="noteForm.invalid">Создать</button>
+
+  @if (successMessage) {
+    <p class="success">{{ successMessage }}</p>
+  }
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+</form>
